@@ -41,8 +41,8 @@ public class AddAppointmentService {
         return null;
     }
 
-    public void joinGroupMeeting(User username, GroupMeeting gm) {
-        gm.addParticipant(username.getUsername());
+    public void joinGroupMeeting(User user, GroupMeeting gm) {
+        gm.addParticipant(user);
     }
 
     public Appointment findConflict(Appointment appt) {

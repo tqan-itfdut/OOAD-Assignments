@@ -8,7 +8,6 @@ import Calender.view.CalendarUI;
 import javax.swing.*;
 import java.time.*;
 
-
 public class Main {
 
     public static void main(String[] args) {
@@ -29,24 +28,28 @@ public class Main {
         LocalDate today = LocalDate.now();
 
         repo.save(new Appointment(
-            "Lunch with team", "Cafeteria",
-            today.atTime(12, 0), today.atTime(13, 0),
-            new Reminder(today.atTime(11, 45), "15 min before")
+                "Lunch with team", "Cafeteria",
+                today.atTime(12, 0), today.atTime(13, 0),
+                new Reminder(today.atTime(11, 45), "15 min before")
         ));
 
         repo.save(new Appointment(
-            "Code Review", "Room 3B",
-            today.atTime(14, 0), today.atTime(15, 0),
-            null
+                "Code Review", "Room 3B",
+                today.atTime(14, 0), today.atTime(15, 0),
+                null
         ));
 
         GroupMeeting gm = new GroupMeeting(
-            "Daily Standup", "Zoom",
-            today.atTime(9, 0), today.atTime(9, 15),
-            null
+                "Daily Standup", "Zoom",
+                today.atTime(9, 0), today.atTime(9, 15),
+                null
         );
-        gm.addParticipant("alice");
-        gm.addParticipant("bob");
+
+        gm.addParticipant(new User("alice"));
+        gm.addParticipant(new User("bob"));
+
         repo.addGroupMeeting(gm);
+
+        repo.save(gm);
     }
 }
