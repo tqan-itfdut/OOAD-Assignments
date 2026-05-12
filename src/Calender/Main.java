@@ -28,9 +28,9 @@ public class Main {
         LocalDate today = LocalDate.now();
 
         repo.save(new Appointment(
-                "Lunch with team", "Cafeeteria",
+                "Lunch with team", "Cafeteria",
                 today.atTime(12, 0), today.atTime(13, 0),
-                new Reminder(today.atTime(11, 45), "15 min before")
+                new Reminder(today.atTime(11, 45), "10 min before")
         ));
 
         repo.save(new Appointment(
